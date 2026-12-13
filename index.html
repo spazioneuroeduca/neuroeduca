@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="canopy">
+  <title>Spazio NeuroEduca — Ecosistema di apprendimento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Canopy-inspired warm organic ground + Institutional SNE Brand Palette */
+      --background: #faf7f2;
+      --surface-container-low: #f3eee6;
+      --surface-container: #ebe3d7;
+      --surface-container-high: #e0d6c6;
+
+      /* Ink */
+      --on-surface: #231d27;
+      --on-surface-variant: #4f4656;
+
+      /* Lines */
+      --outline: #7a6f82;
+      --outline-variant: #d4cad8;
+
+      /* Institutional Brand Accents (#5B2C6F morado & #F36C21 naranja) */
+      --primary: #5B2C6F;
+      --primary-hover: #472058;
+      --on-primary: #ffffff;
+      --primary-container: #efe5f4;
+      --on-primary-container: #3e1b4d;
+
+      --brand-orange: #F36C21;
+      --on-brand-orange: #231d27;
+      --secondary: #5c5165;
+      --tertiary: #b54507;
+      --tertiary-container: #fde7d9;
+      --on-tertiary-container: #7c2e03;
+
+      --error: #b83230;
+      --on-error: #ffffff;
+
+      /* Data & Space accents */
+      --data-1: #5B2C6F;
+      --data-2: #F36C21;
+      --data-3: #2f6a52;
+      --data-4: #3d5a80;
+      --data-context: #b8b0be;
+
+      /* Semantic tokens */
+      --positive: #276749;
+      --positive-container: #e2f2e9;
+      --warning: #b54507;
+      --focus: #5B2C6F;
+
+      /* Fonts */
+      --font-headline: 'Literata', serif;
+      --font-body: 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Type Scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.4rem + 3.4vw, 3.6rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.02rem + 0.5vw, 1.38rem);
+      --body-size: clamp(1.03rem, 0.98rem + 0.22vw, 1.14rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.14vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Effects */
+      --shadow-soft: 0 4px 20px rgb(35 29 39 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(91 44 111 / 0.12);
+      --border-soft: 1px solid rgb(212 202 216 / 0.85);
+      --border-orange-accent: 3px solid #F36C21;
+      --border-purple-accent: 3px solid #5B2C6F;
+      --focus-ring: 0 0 0 3px rgb(91 44 111 / 0.28);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 600;
+      line-height: 1.1;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 600;
+      line-height: 1.18;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    p {
+      margin: 0;
+      max-width: 66ch;
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      display: inline-block;
+      margin-bottom: var(--space-sm);
+    }
+
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+
+    /* Header & Brand Identity */
+    .site-header {
+      border-bottom: var(--border-soft);
+      background-color: var(--background);
+    }
+    .header-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      text-decoration: none;
+      color: var(--on-surface);
+    }
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .brand-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      line-height: 1.1;
+      color: var(--primary);
+    }
+    .brand-tagline {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .nav-link {
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      background-color: var(--primary-container);
+      color: var(--primary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.7rem 1.35rem;
+      border-radius: var(--rounded);
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      border: 2px solid transparent;
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      box-shadow: var(--shadow-soft-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background-color: var(--primary-container);
+    }
+
+    .btn-accent-orange {
+      background-color: var(--brand-orange);
+      color: var(--on-brand-orange);
+    }
+    .btn-accent-orange:hover {
+      background-color: var(--tertiary-container);
+      border-color: var(--brand-orange);
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: center;
+      padding-top: var(--space-md);
+    }
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .motto-box {
+      border-left: var(--border-orange-accent);
+      padding-left: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .motto-it {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem);
+      color: var(--primary);
+      line-height: 1.35;
+    }
+    .motto-es {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-xs);
+    }
+
+    .hero-visual-card {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-soft);
+    }
+    .hero-logo-stage {
+      background-color: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-sm);
+    }
+    .hero-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .hero-meta-tile {
+      background-color: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .hero-meta-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--primary);
+    }
+    .hero-meta-label {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Canopy Cycle Strip */
+    .season-strip {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border: var(--border-soft);
+    }
+    .season-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .season-cell {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background-color: var(--surface-container-high);
+      color: var(--on-surface-variant);
+      border: 0;
+      cursor: pointer;
+      min-height: 36px;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .season-cell.is-prep {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .season-cell.is-peak {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Section Containers & Cards */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      scroll-margin-top: var(--space-lg);
+    }
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .card.is-highlight {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .card.is-orange-tint {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    /* Principle Split */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    /* Pillars Grid */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .pillar-num {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    /* Interactive Organic Expansion Explorer */
+    .explorer-panel {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .topic-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .topic-pill {
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .topic-pill:hover {
+      border-color: var(--primary);
+      background-color: var(--primary-container);
+    }
+    .topic-pill.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .custom-topic-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1 1 240px;
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+    .input-control, .select-control, .textarea-control {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.65rem 0.9rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background-color: var(--background);
+      color: var(--on-surface);
+    }
+    .select-control {
+      padding-right: 2.2rem;
+    }
+    .input-control:focus, .select-control:focus, .textarea-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--focus-ring);
+    }
+
+    .branch-canvas {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    .branch-center-node {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .branch-branches {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .branch-leaf {
+      background-color: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border-top: var(--border-orange-accent);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .branch-leaf.is-purple-top {
+      border-top: var(--border-purple-accent);
+    }
+
+    /* 4 Spaces Cards & Matrix */
+    .spaces-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .space-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      cursor: pointer;
+      text-align: left;
+      border: 2px solid transparent;
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .space-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft-hover);
+    }
+    .space-card.is-selected {
+      background-color: var(--primary-container);
+      box-shadow: var(--shadow-soft);
+      border-color: var(--primary);
+    }
+    .space-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+    }
+    .space-detail-banner {
+      background-color: var(--background);
+      border: var(--border-soft);
+      border-left: var(--border-purple-accent);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th, td {
+      padding: var(--space-md);
+      border-bottom: var(--border-soft);
+      vertical-align: top;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+    tr:last-child td { border-bottom: 0; }
+
+    /* Curriculum Alignment */
+    .country-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .country-btn {
+      min-height: 44px;
+      padding: 0.55rem 1.1rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .country-btn:hover {
+      background-color: var(--primary-container);
+    }
+    .country-btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .cycles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .cycle-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      border-top: var(--border-purple-accent);
+    }
+    .cycle-age {
+      display: inline-block;
+      align-self: flex-start;
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--rounded-full);
+    }
+
+    /* 5 Moments Interactive Journey */
+    .moments-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .moments-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .moment-step-btn {
+      width: 100%;
+      min-height: 52px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .moment-step-btn:hover {
+      background-color: var(--primary-container);
+    }
+    .moment-step-btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .moment-num {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.85rem;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .moment-step-btn.is-active .moment-num {
+      background-color: var(--brand-orange);
+      color: var(--on-brand-orange);
+    }
+    .moment-detail-panel {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Inline Form & Dossier Preview */
+    .cta-panel {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .inquiry-form {
+      background-color: var(--background);
+      color: var(--on-surface);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-soft);
+    }
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .status-banner {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      background-color: var(--positive-container);
+      color: var(--positive);
+      font-weight: 600;
+      display: none;
+    }
+    .status-banner.is-visible {
+      display: block;
+    }
+    .status-banner.is-error {
+      background-color: var(--tertiary-container);
+      color: var(--error);
+    }
+
+    .dossier-preview {
+      margin-top: var(--space-md);
+      background-color: var(--background);
+      border: var(--border-soft);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: none;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .dossier-preview.is-visible {
+      display: flex;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--border-soft);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+    }
+
+    /* Animations */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-item.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .svg-infinity { stroke: var(--primary); }
+    .svg-letters { stroke: var(--brand-orange); }
+    .branch-center-label { color: var(--tertiary-container); }
+    .branch-center-title { color: var(--on-primary); margin-top: var(--space-xs); }
+    .detail-copy { margin-top: var(--space-xs); }
+    .cycle-portfolio { margin-top: auto; padding-top: var(--space-sm); }
+    .moment-context-card { background-color: var(--background); }
+
+    .spaces-wrapper { container-type: inline-size; }
+    @container (min-width: 720px) {
+      .spaces-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 860px) {
+      .hero,
+      .split-grid,
+      .space-detail-banner,
+      .moments-grid,
+      .cta-panel {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .form-row-2,
+      .hero-meta-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .header-inner {
+        padding: var(--space-md);
+      }
+      .nav-links {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-item {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#inicio" class="brand-lockup" aria-label="Spazio NeuroEduca inicio">
+        <!-- SVG Logo basado en el isotipo SNE: infinito morado con N y E en naranja -->
+        <svg width="56" height="40" viewBox="0 0 112 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path class="svg-infinity" d="M29 18C17.4 18 8 27.85 8 40C8 52.15 17.4 62 29 62C42.5 62 50 49 56 40C62 31 69.5 18 83 18C94.6 18 104 27.85 104 40C104 52.15 94.6 62 83 62C69.5 62 62 49 56 40C50 31 42.5 18 29 18Z" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Letra N en naranja -->
+          <path class="svg-letters" d="M21 50V30L36 50V30" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Letra E en naranja -->
+          <path class="svg-letters" d="M90 30H77V50H90M77 40H88" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="brand-titles">
+          <span class="brand-name">Spazio NeuroEduca</span>
+          <span class="brand-tagline">Ecosistema di apprendimento</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a class="nav-link" href="#principio">Principio</a>
+        <a class="nav-link" href="#espacios">4 Espacios</a>
+        <a class="nav-link" href="#ia-familia">IA y Familia</a>
+        <a class="nav-link" href="#trazabilidad">Ciclos</a>
+        <a class="nav-link" href="#recorrido">5 Momentos</a>
+        <a class="btn btn-primary" href="#primer-acercamiento">Agendar Primer Acercamiento</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid" id="inicio">
+
+    <!-- HERO SECTION -->
+    <section class="hero reveal-item">
+      <div class="hero-copy">
+        <span class="kicker">Ecosistema Educativo Online Paralelo · Educación Primaria</span>
+        <h1>El recorrido educativo nace en la curiosidad singular de cada niño</h1>
+
+        <div class="motto-box">
+          <p class="motto-it">«Ogni bambino ha il suo modo di scoprire il mondo. Noi tracciamo il percorso.»</p>
+          <p class="motto-es">«Cada niño tiene su propio modo de descubrir el mundo. Nosotros trazamos el recorrido.»</p>
+        </div>
+
+        <p>
+          <strong>Spazio NeuroEduca</strong> es un ecosistema educativo online paralelo de educación primaria (6 a 12 años), concebido como un espacio abierto de aprendizaje para niños y familias. Está dirigido a todos los estudiantes de primaria, con especial valor para familias que eligen la educación en el hogar (<em>homeschooling / istruzione parentale</em>) y para niños que necesitan un entorno más respetuoso con sus ritmos y modos de aprender.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#primer-acercamiento">Agendar Primer Acercamiento</a>
+          <button type="button" class="btn btn-secondary" onclick="handleDownloadDossier()">Descargar Dossier para Familias</button>
+        </div>
+        <div id="hero-dossier-status" class="status-banner" role="status" aria-live="polite"></div>
+      </div>
+
+      <aside class="hero-visual-card" aria-label="Resumen del ecosistema Spazio NeuroEduca">
+        <div class="hero-logo-stage">
+          <svg width="112" height="72" viewBox="0 0 112 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path class="svg-infinity" d="M29 18C17.4 18 8 27.85 8 40C8 52.15 17.4 62 29 62C42.5 62 50 49 56 40C62 31 69.5 18 83 18C94.6 18 104 27.85 104 40C104 52.15 94.6 62 83 62C69.5 62 62 49 56 40C50 31 42.5 18 29 18Z" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="svg-letters" d="M21 50V30L36 50V30" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="svg-letters" d="M90 30H77V50H90M77 40H88" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="mono-label">Identidad SNE · Aprendizaje en expansión</span>
+        </div>
+
+        <div class="hero-meta-grid">
+          <div class="hero-meta-tile">
+            <span class="hero-meta-value">4 Espacios</span>
+            <span class="hero-meta-label">Lentes de exploración integral</span>
+          </div>
+          <div class="hero-meta-tile">
+            <span class="hero-meta-value">3 Ciclos</span>
+            <span class="hero-meta-label">Edades de 6 a 12 años</span>
+          </div>
+          <div class="hero-meta-tile">
+            <span class="hero-meta-value">4 Marcos</span>
+            <span class="hero-meta-label">Italia, España, México y Argentina</span>
+          </div>
+          <div class="hero-meta-tile">
+            <span class="hero-meta-value">5 Momentos</span>
+            <span class="hero-meta-label">Acompañamiento paso a paso</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Canopy Process Rhythm Strip -->
+    <div class="season-strip" aria-label="Resumen rápido del recorrido en cinco momentos">
+      <span class="mono-label">Ruta del Ecosistema · Del primer encuentro al Portafolio Curricular</span>
+      <div class="season-cells">
+        <button type="button" class="season-cell is-prep" onclick="jumpToMoment(0)">M1 · Acercamiento</button>
+        <button type="button" class="season-cell is-prep" onclick="jumpToMoment(1)">M2 · Exploración</button>
+        <button type="button" class="season-cell is-peak" onclick="jumpToMoment(2)">M3 · Mapa de Inicio</button>
+        <button type="button" class="season-cell is-peak" onclick="jumpToMoment(3)">M4 · Expansión</button>
+        <button type="button" class="season-cell is-peak" onclick="jumpToMoment(4)">M5 · Portafolio</button>
+      </div>
+    </div>
+
+    <!-- PRINCIPIO FUNDAMENTAL -->
+    <section id="principio" class="section-block reveal-item">
+      <div class="section-header">
+        <span class="kicker">Principio Fundamental</span>
+        <h2>Trabajamos con niños y sus formas singulares de aprender, no con etiquetas</h2>
+      </div>
+
+      <div class="split-grid">
+        <article class="card">
+          <h3>Mirada centrada en la persona</h3>
+          <p>
+            Cada niño observa, pregunta, conecta ideas y regula su atención de un modo propio. En Spazio NeuroEduca diseñamos el acompañamiento a partir de su modo real de apropiarse del conocimiento, respetando sus tiempos y potenciando sus canales de expresión.
+          </p>
+          <p>
+            No reducimos a ningún estudiante a categorías diagnósticas ni exigimos moldes homogéneos para demostrar lo que comprende.
+          </p>
+        </article>
+
+        <article class="card is-highlight">
+          <span class="mono-label">Contexto sin encasillamiento</span>
+          <h3>¿Cómo integramos antecedentes escolares?</h3>
+          <p>
+            Cualquier antecedente escolar o informe previo que la familia decida compartir se integra <strong>únicamente como información de contexto</strong> para comprender mejor cómo acompañarlo desde el primer día, jamás como una etiqueta limitante.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- MODELO DE APRENDIZAJE + EXPLORADOR INTERACTIVO -->
+    <section id="modelo" class="section-block reveal-item">
+      <div class="section-header">
+        <span class="kicker">1. ¿Cómo entendemos el aprendizaje?</span>
+        <h2>Expansión orgánica del conocimiento desde el interés genuino</h2>
+        <p>
+          En lugar de fragmentar el conocimiento en materias aisladas o exigir respuestas únicas y memorísticas, organizamos la primaria como una red viva de indagación práctica.
+        </p>
+      </div>
+
+      <div class="pillars-grid">
+        <article class="card">
+          <span class="pillar-num">PILAR 01</span>
+          <h3>El interés del niño como punto de partida</h3>
+          <p>
+            Toda exploración comienza en una curiosidad, pregunta o pasión genuina del niño. Ese interés funciona como puerta de entrada natural hacia saberes más amplios y profundos.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="pillar-num">PILAR 02</span>
+          <h3>Transversalidad real de saberes</h3>
+          <p>
+            A partir de un mismo tema cotidiano, el aprendizaje ramifica de forma orgánica hacia los fenómenos físicos, la vida, la historia, el lenguaje, la lógica matemática y el cuidado del propio cuerpo.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="pillar-num">PILAR 03</span>
+          <h3>Aprender haciendo y problematizando</h3>
+          <p>
+            En la etapa primaria, la lógica, la geometría y la comunicación se construyen mediante la experiencia concreta, el juego, la observación del entorno y el uso reflexivo de las herramientas digitales.
+          </p>
+        </article>
+      </div>
+
+      <!-- Explorador interactivo de expansión orgánica -->
+      <div class="explorer-panel" aria-labelledby="explorer-heading">
+        <div>
+          <span class="kicker">Simulador de Transversalidad</span>
+          <h3 id="explorer-heading">¿Cómo ramifica una pregunta cotidiana en los cuatro espacios?</h3>
+          <p>Elige una curiosidad habitual o escribe un interés propio para observar cómo se transforma en un recorrido multidisciplinar en casa.</p>
+        </div>
+
+        <div class="topic-pills" role="group" aria-label="Temas de ejemplo">
+          <button type="button" class="topic-pill is-active" id="topic-btn-0" onclick="selectTopic(0)">¿Cómo vuelan los aviones de papel?</button>
+          <button type="button" class="topic-pill" id="topic-btn-1" onclick="selectTopic(1)">¿Por qué fermenta el pan en la cocina?</button>
+          <button type="button" class="topic-pill" id="topic-btn-2" onclick="selectTopic(2)">¿Cómo se construye un puente resistente?</button>
+          <button type="button" class="topic-pill" id="topic-btn-3" onclick="selectTopic(3)">¿Por qué cambian los colores del cielo?</button>
+        </div>
+
+        <div class="custom-topic-row">
+          <div class="field-group">
+            <label class="field-label" for="custom-interest-input">O escribe el interés actual de tu hijo/a</label>
+            <input type="text" id="custom-interest-input" class="input-control" placeholder="Ej. Dinosaurios, trenes, astronomía, huerta familiar...">
+          </div>
+          <button type="button" class="btn btn-accent-orange" onclick="applyCustomTopic()">Trazar expansión orgánica</button>
+        </div>
+
+        <div class="branch-canvas" id="branch-output" aria-live="polite">
+          <!-- Renderizado dinámicamente por JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- LOS CUATRO ESPACIOS DE APRENDIZAJE -->
+    <section id="espacios" class="section-block reveal-item">
+      <div class="section-header">
+        <span class="kicker">2. Los Cuatro Espacios de Aprendizaje</span>
+        <h2>Cuatro lentes virtuales para explorar el mundo junto a la familia</h2>
+        <p>
+          En lugar de aulas tradicionales compartimentadas, la experiencia primaria se organiza en cuatro grandes espacios interconectados. Selecciona cualquiera para ver un ejemplo concreto de práctica en casa.
+        </p>
+      </div>
+
+      <div class="spaces-wrapper">
+        <div class="spaces-grid" role="group" aria-label="Los cuatro espacios de aprendizaje">
+        <button type="button" class="space-card is-selected" id="space-card-0" onclick="selectSpace(0)">
+          <span class="space-badge">Espacio 01 · Materia y lógica</span>
+          <h3>Ciencias Naturales</h3>
+          <p>Fenómenos físicos cotidianos, materia, energía, estructuras y funcionamiento del entorno.</p>
+          <span class="mono-label">Saberes: Lógica matemática, medida, proporción y geometría</span>
+        </button>
+
+        <button type="button" class="space-card" id="space-card-1" onclick="selectSpace(1)">
+          <span class="space-badge">Espacio 02 · Vida y entorno</span>
+          <h3>Ciencias Biológicas</h3>
+          <p>Seres vivos, cuerpo humano, salud, ecología, ciclos vitales y relación con la naturaleza.</p>
+          <span class="mono-label">Saberes: Observación, clasificación y pensamiento sistémico</span>
+        </button>
+
+        <button type="button" class="space-card" id="space-card-2" onclick="selectSpace(2)">
+          <span class="space-badge">Espacio 03 · Cultura y lenguaje</span>
+          <h3>Ciencias Sociales</h3>
+          <p>Historia, geografía, cultura, tecnología en sociedad, convivencia y acuerdos colectivos.</p>
+          <span class="mono-label">Saberes: Lenguaje multimodal, lectura, signos y ciudadanía</span>
+        </button>
+
+        <button type="button" class="space-card" id="space-card-3" onclick="selectSpace(3)">
+          <span class="space-badge">Espacio 04 · Cuerpo y vínculo</span>
+          <h3>Ciencia Psicofísica</h3>
+          <p>Corporeidad, movimiento, juego, regulación emocional, atención y habilidades comunicativas.</p>
+          <span class="mono-label">Saberes: Hogar vivo, autorregulación, hábitos y creatividad</span>
+        </button>
+      </div>
+      </div>
+
+      <div class="space-detail-banner" id="space-detail-panel" aria-live="polite">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Tabla síntesis oficial del Dossier -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Espacio</th>
+              <th>Qué exploramos</th>
+              <th>Saberes integrados</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Ciencias Naturales</strong></td>
+              <td>Fenómenos físicos cotidianos, materia, energía, estructuras y funcionamiento del entorno.</td>
+              <td>Pensamiento lógico-matemático concreto, medida, proporción, geometría y experimentación.</td>
+            </tr>
+            <tr>
+              <td><strong>Ciencias Biológicas</strong></td>
+              <td>Seres vivos, cuerpo humano, salud, ecología, ciclos vitales y relación con la naturaleza.</td>
+              <td>Observación sistemática, clasificación, cuidado de la vida y pensamiento sistémico.</td>
+            </tr>
+            <tr>
+              <td><strong>Ciencias Sociales</strong></td>
+              <td>Historia, geografía, cultura, tecnología en sociedad, convivencia y acuerdos colectivos.</td>
+              <td>Lenguaje multimodal, lectura comprensiva, signos y significados, narración y ciudadanía.</td>
+            </tr>
+            <tr>
+              <td><strong>Ciencia Psicofísica</strong></td>
+              <td>Corporeidad, movimiento, juego, regulación emocional, atención y habilidades comunicativas.</td>
+              <td>El hogar como escenario vivo; autorregulación, hábitos, creatividad en acción y vínculo familiar.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ROL DE LA IA Y DE LA FAMILIA -->
+    <section id="ia-familia" class="section-block reveal-item">
+      <div class="section-header">
+        <span class="kicker">3. Mediación y Alianza Cotidiana</span>
+        <h2>La Inteligencia Artificial como brújula y la familia como entorno vivo</h2>
+      </div>
+
+      <div class="split-grid">
+        <article class="card">
+          <span class="mono-label">Herramienta pedagógica</span>
+          <h3>El rol de la Inteligencia Artificial</h3>
+          <p>
+            Utilizamos la Inteligencia Artificial exclusivamente como <strong>herramienta pedagógica de mediación y trazabilidad</strong>, nunca como sustituto del vínculo humano ni del pensamiento propio del niño.
+          </p>
+          <p>
+            Nos permite diseñar rutas de indagación a medida a partir de los intereses reales de cada estudiante y registrar con precisión qué competencias escolares se van activando en cada experiencia práctica.
+          </p>
+        </article>
+
+        <article class="card is-orange-tint">
+          <span class="mono-label">Alianza en el hogar</span>
+          <h3>El rol de la Familia</h3>
+          <p>
+            La familia es nuestro aliado cotidiano: <strong>no pedimos a madres y padres que actúen como docentes tradicionales</strong> ni que repliquen el aula escolar en casa.
+          </p>
+          <p>
+            Su papel es habilitar espacios de exploración concreta en el hogar con guías simples y claras, observando y acompañando el proceso vivo de descubrimiento junto a nuestro equipo.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- TRAZABILIDAD CURRICULAR POR CICLOS Y PAÍSES -->
+    <section id="trazabilidad" class="section-block reveal-item">
+      <div class="section-header">
+        <span class="kicker">4. Trazabilidad Curricular por Edad y Ciclos</span>
+        <h2>Rigor curricular mapeado hacia cuatro marcos oficiales</h2>
+        <p>
+          Tomamos la edad del niño como eje principal para unificar el seguimiento en tres ciclos de desarrollo. Al cierre de cada ciclo, la familia recibe un <strong>Portafolio de Trayectoria Curricular</strong> traducido al grado o fase oficial de su país, respaldando procesos de <em>idoneità (istruzione parentale)</em>, homologación o reinserción escolar.
+        </p>
+      </div>
+
+      <div class="country-tabs" role="group" aria-label="Seleccionar marco curricular nacional">
+        <button type="button" class="country-btn is-active" id="country-btn-it" onclick="selectCountry('it')">Italia · Indicazioni Nazionali</button>
+        <button type="button" class="country-btn" id="country-btn-es" onclick="selectCountry('es')">España · Real Decreto 157/2022</button>
+        <button type="button" class="country-btn" id="country-btn-mx" onclick="selectCountry('mx')">México · Programas SEP</button>
+        <button type="button" class="country-btn" id="country-btn-ar" onclick="selectCountry('ar')">Argentina · NAP</button>
+      </div>
+
+      <div class="cycles-grid" id="cycles-output" aria-live="polite">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- EL RECORRIDO EN 5 MOMENTOS -->
+    <section id="recorrido" class="section-block reveal-item">
+      <div class="section-header">
+        <span class="kicker">5. Nuestro Recorrido</span>
+        <h2>Cinco momentos desde el primer contacto hasta el Portafolio</h2>
+        <p>
+          Un proceso gradual y acompañado por el equipo de educadores y especialistas de Spazio NeuroEduca para dar claridad, estructura y serenidad a toda la familia.
+        </p>
+      </div>
+
+      <div class="moments-grid">
+        <div class="moments-list" role="group" aria-label="Etapas del recorrido">
+          <button type="button" class="moment-step-btn is-active" id="moment-btn-0" onclick="selectMoment(0)">
+            <span class="moment-num">M1</span>
+            <span><strong>Momento 1</strong> · Primer Acercamiento</span>
+          </button>
+          <button type="button" class="moment-step-btn" id="moment-btn-1" onclick="selectMoment(1)">
+            <span class="moment-num">M2</span>
+            <span><strong>Momento 2</strong> · Exploración Situada y Perfilado</span>
+          </button>
+          <button type="button" class="moment-step-btn" id="moment-btn-2" onclick="selectMoment(2)">
+            <span class="moment-num">M3</span>
+            <span><strong>Momento 3</strong> · Diseño del Mapa de Inicio</span>
+          </button>
+          <button type="button" class="moment-step-btn" id="moment-btn-3" onclick="selectMoment(3)">
+            <span class="moment-num">M4</span>
+            <span><strong>Momento 4</strong> · Ciclos de Expansión y Acompañamiento</span>
+          </button>
+          <button type="button" class="moment-step-btn" id="moment-btn-4" onclick="selectMoment(4)">
+            <span class="moment-num">M5</span>
+            <span><strong>Momento 5</strong> · Seguimiento y Portafolio Curricular</span>
+          </button>
+        </div>
+
+        <article class="moment-detail-panel" id="moment-detail-output" aria-live="polite">
+          <!-- Populated dynamically -->
+        </article>
+      </div>
+    </section>
+
+    <!-- MARCO INSTITUCIONAL Y CTAs -->
+    <section id="primer-acercamiento" class="section-block reveal-item">
+      <div class="section-header">
+        <span class="kicker">Marco Institucional, Transparencia y Siguiente Paso</span>
+        <h2>¿Desean comenzar a trazar el recorrido de su hijo o hija?</h2>
+      </div>
+
+      <div class="cta-panel">
+        <div class="hero-copy">
+          <h3>Transparencia y respaldo pedagógico</h3>
+          <p>
+            En esta etapa, <strong>Spazio NeuroEduca</strong> opera como una escuela paralela online sin acreditación ministerial directa, pero con rigor metodológico y trazabilidad curricular frente a los núcleos de aprendizaje oficiales de educación primaria en Italia, España, México y Argentina.
+          </p>
+          <p>
+            Cada trayectoria es diseñada, validada y acompañada institucionalmente por el <strong>equipo interdisciplinario de educadores y especialistas de Spazio NeuroEduca</strong>.
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-secondary" onclick="handleDownloadDossier()">Descargar Dossier para Familias</button>
+            <button type="button" class="btn btn-accent-orange" onclick="toggleDossierPreview()">Leer síntesis del Dossier aquí</button>
+          </div>
+          <div id="footer-dossier-status" class="status-banner" role="status" aria-live="polite"></div>
+
+          <div id="dossier-preview-box" class="dossier-preview" aria-live="polite">
+            <span class="mono-label">Síntesis oficial · Dossier para Familias</span>
+            <p><strong>Spazio NeuroEduca — Ecosistema di apprendimento</strong>: escuela online paralela de primaria centrada en las formas singulares de aprender (sin etiquetas), organizada en 4 Espacios (Ciencias Naturales, Biológicas, Sociales y Ciencia Psicofísica), 3 Ciclos por edad (6–8, 8–10, 10–12 años) y Portafolio Curricular compatible con Indicazioni Nazionali, Real Decreto 157/2022, SEP y NAP.</p>
+          </div>
+        </div>
+
+        <form class="inquiry-form" onsubmit="submitPrimerAcercamiento(event)" novalidate>
+          <div>
+            <span class="kicker">Momento 1 · Charla Inicial</span>
+            <h3>Solicitar Primer Acercamiento</h3>
+            <p>Completa estos datos orientativos para preparar vuestra conversación inicial con el equipo de Spazio NeuroEduca.</p>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field-group">
+              <label class="field-label" for="family-name">Nombre de la familia / referente</label>
+              <input type="text" id="family-name" class="input-control" required placeholder="Ej. Familia Morales">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="family-country">Marco curricular de interés</label>
+              <select id="family-country" class="select-control">
+                <option value="Italia (Indicazioni Nazionali)">Italia — Indicazioni Nazionali</option>
+                <option value="España (Real Decreto 157/2022)">España — Real Decreto 157/2022</option>
+                <option value="México (Programas SEP)">México — Programas SEP</option>
+                <option value="Argentina (NAP)">Argentina — NAP</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field-group">
+              <label class="field-label" for="child-cycle">Edad y ciclo estimado</label>
+              <select id="child-cycle" class="select-control">
+                <option value="Ciclo 1: Inicial (6–8 años)">Ciclo 1: Inicial (6–8 años)</option>
+                <option value="Ciclo 2: Intermedio (8–10 años)">Ciclo 2: Intermedio (8–10 años)</option>
+                <option value="Ciclo 3: Avanzado (10–12 años)">Ciclo 3: Avanzado (10–12 años)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="family-context">Contexto actual</label>
+              <select id="family-context" class="select-control">
+                <option value="Homeschooling / Istruzione parentale">Homeschooling / Istruzione parentale</option>
+                <option value="Escuela tradicional + acompañamiento paralelo">Escuela + acompañamiento paralelo</option>
+                <option value="Transición o búsqueda de otro ritmo">Transición o búsqueda de otro ritmo</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="child-interests">¿Qué pasiones o preguntas mueven hoy a tu hijo/a?</label>
+            <textarea id="child-interests" rows="2" class="textarea-control" placeholder="Ej. Le fascina desmontar objetos, observar insectos o inventar historias..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Preparar solicitud de Primer Acercamiento</button>
+          <div id="form-status" class="status-banner" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong>Spazio NeuroEduca — Ecosistema di apprendimento</strong> · Equipo interdisciplinario de educadores y especialistas.
+    </div>
+    <div>
+      Fuente metodológica: <em>Dossier para Familias</em> · Educación Primaria paralela (6–12 años).
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    const TOPIC_EXPANSIONS = [
+      {
+        title: `¿Cómo vuelan los aviones de papel?`,
+        tag: `Aerodinámica y diseño en casa`,
+        naturales: `Plegado geométrico, simetría de alas, cálculo de distancia y tiempo de vuelo; fuerzas de sustentación y resistencia del aire.`,
+        biologicas: `Comparación con la anatomía del ala de aves e insectos planeadores y su adaptación al viento.`,
+        sociales: `Historia de la aviación, evolución del transporte aéreo y cómo cambió las distancias culturales entre países.`,
+        psicofisica: `Coordinación visomotora fina al plegar, manejo de la frustración en pruebas de ensayo-error y juego cooperativo de lanzamientos.`
+      },
+      {
+        title: `¿Por qué fermenta el pan en la cocina?`,
+        tag: `Transformaciones de la materia y vida`,
+        naturales: `Proporciones, fracciones y pesaje de ingredientes; cambios de estado, temperatura y liberación de gases en el horneado.`,
+        biologicas: `La levadura como microorganismo vivo, nutrición celular, fermentación y rol de los cereales en la salud.`,
+        sociales: `Historia del pan en distintas civilizaciones del Mediterráneo y América; oficios cotidianos y economía familiar.`,
+        psicofisica: `Amasado sensorial, ritmo, paciencia activa durante los tiempos de espera y vínculo familiar en torno a la mesa.`
+      },
+      {
+        title: `¿Cómo se construye un puente resistente?`,
+        tag: `Estructuras y convivencia`,
+        naturales: `Triangulación geométrica, carga máxima, equilibrio de fuerzas, medición con regla y registro de pesos con materiales reciclados.`,
+        biologicas: `Estructuras naturales resistentes: telarañas, huesos huecos, raíces y troncos flexibles frente al viento.`,
+        sociales: `Qué ríos o territorios conectan los puentes históricos, impacto en el comercio y acuerdos comunitarios para cuidar infraestructuras.`,
+        psicofisica: `Trabajo en equipo en familia, planificación paso a paso, regulación de la atención y postura corporal al construir.`
+      },
+      {
+        title: `¿Por qué cambian los colores del cielo?`,
+        tag: `Luz, atmósfera y percepción`,
+        naturales: `Refracción y dispersión de la luz con prismas o agua, ángulos solares y medición de sombras a distintas horas del día.`,
+        biologicas: `Cómo percibe el ojo humano el espectro visible, ritmos circadianos en plantas y animales al caer la tarde.`,
+        sociales: `Mitos antiguos sobre el sol y el cielo, orientación geográfica tradicional y lenguaje poético o pictórico del paisaje.`,
+        psicofisica: `Observación atenta en calma, respiración consciente al aire libre y expresión emocional mediante el color.`
+      }
+    ];
+
+    const SPACES_DATA = [
+      {
+        title: `Ciencias Naturales`,
+        subtitle: `Fenómenos físicos cotidianos, materia, energía, estructuras y funcionamiento del entorno`,
+        saberes: `Pensamiento lógico-matemático concreto, medida, proporción, geometría y experimentación.`,
+        homeExample: `Construir una balanza casera o medir rampas con diferentes pendientes para descubrir cómo actúan el peso, la fricción y las proporciones sin memorizar fórmulas abstractas.`,
+        evidence: `Registro fotográfico de experimentos, tablas simples de medición y explicaciones orales o ilustradas del niño.`
+      },
+      {
+        title: `Ciencias Biológicas`,
+        subtitle: `Seres vivos, cuerpo humano, salud, ecología, ciclos vitales y relación con la naturaleza`,
+        saberes: `Observación sistemática, clasificación, cuidado de la vida y pensamiento sistémico.`,
+        homeExample: `Seguir la germinación y ciclo vital de una planta en el balcón o cocina, documentando cambios semanales, agua recibida y relación con insectos polinizadores.`,
+        evidence: `Cuaderno de campo naturalista, esquemas de clasificación propios y reflexiones sobre el cuidado del entorno.`
+      },
+      {
+        title: `Ciencias Sociales`,
+        subtitle: `Historia, geografía, cultura, tecnología en sociedad, convivencia y acuerdos colectivos`,
+        saberes: `Lenguaje multimodal, lectura comprensiva, signos y significados, narración y ciudadanía.`,
+        homeExample: `Entrevistar a abuelos o investigar un mapa local para trazar la historia de un alimento, objeto tecnológico o costumbre familiar.`,
+        evidence: `Relatos escritos o grabados, líneas de tiempo ilustradas, mapas comentados y propuestas de acuerdos en casa.`
+      },
+      {
+        title: `Ciencia Psicofísica`,
+        subtitle: `Corporeidad, movimiento, juego, regulación emocional, atención y habilidades comunicativas`,
+        saberes: `El hogar como escenario vivo; autorregulación, hábitos, creatividad en acción y vínculo familiar.`,
+        homeExample: `Diseñar un circuito motor en el hogar o crear pausas activas y estrategias propias para volver a la calma cuando un desafío resulta exigente.`,
+        evidence: `Bitácora de estrategias de autorregulación, logros en autonomía cotidiana y dinámicas de comunicación familiar.`
+      }
+    ];
+
+    const COUNTRY_DATA = {
+      it: {
+        name: `Italia · Indicazioni Nazionali`,
+        purpose: `Respalda a familias en istruzione parentale para preparar con serenidad las verifiche anuales e idoneità.`,
+        cycles: [
+          {
+            title: `Ciclo 1: Inicial`,
+            age: `6–8 años`,
+            equiv: `Equivalencia: 1ª y 2ª Primaria (Primo Ciclo)`,
+            focus: `Alfabetización emergente, pensamiento lógico-concreto, exploración del ambiente cercano, orientación espacio-temporal y motricidad.`,
+            portfolio: `Portafolio traducido a traguardi per lo sviluppo delle competenze en italiano, matemática y áreas integradas.`
+          },
+          {
+            title: `Ciclo 2: Intermedio`,
+            age: `8–10 años`,
+            equiv: `Equivalencia: 3ª y 4ª Primaria`,
+            focus: `Comprensión lectora y producción textual, fracciones y geometría aplicada, método experimental inicial, historia y geografía sistémica.`,
+            portfolio: `Evidencias mapeadas por nucleo tematico con descriptores claros para el examen de idoneità.`
+          },
+          {
+            title: `Ciclo 3: Avanzado`,
+            age: `10–12 años`,
+            equiv: `Equivalencia: 5ª Primaria y transición a Secondaria di I grado`,
+            focus: `Pensamiento abstracto progresivo, argumentación multimodal, proyectos interdisciplinares complejos y autonomía metacognitiva.`,
+            portfolio: `Informe integral de trayectoria listo para transitar hacia el primer grado de secundaria.`
+          }
+        ]
+      },
+      es: {
+        name: `España · Real Decreto 157/2022`,
+        purpose: `Mapeo por competencias específicas y saberes básicos de los tres ciclos de Educación Primaria.`,
+        cycles: [
+          {
+            title: `Ciclo 1: Inicial`,
+            age: `6–8 años`,
+            equiv: `Equivalencia: Primer Ciclo (1.º y 2.º de Primaria)`,
+            focus: `Comunicación oral y escrita significativa, sentido numérico manipulativo, descubrimiento del medio natural/social y educación emocional.`,
+            portfolio: `Portafolio organizado por situaciones de aprendizaje y competencias clave LOMLOE.`
+          },
+          {
+            title: `Ciclo 2: Intermedio`,
+            age: `8–10 años`,
+            equiv: `Equivalencia: Segundo Ciclo (3.º y 4.º de Primaria)`,
+            focus: `Resolución de problemas cotidianos, indagación científica guiada, lectura crítica, convivencia ciudadana y hábitos psicofísicos.`,
+            portfolio: `Rúbrica de trayectoria vinculada a áreas de Conocimiento del Medio, Lengua y Matemáticas.`
+          },
+          {
+            title: `Ciclo 3: Avanzado`,
+            age: `10–12 años`,
+            equiv: `Equivalencia: Tercer Ciclo (5.º y 6.º de Primaria)`,
+            focus: `Proyectos autónomos transversales, uso reflexivo digital, pensamiento histórico-científico y preparación para ESO.`,
+            portfolio: `Dossier de competencias adquiridas para procesos de homologación o reinserción escolar.`
+          }
+        ]
+      },
+      mx: {
+        name: `México · Programas SEP (Fases 3, 4 y 5)`,
+        purpose: `Alineación directa a los campos formativos de la Nueva Escuela Mexicana por fase de desarrollo.`,
+        cycles: [
+          {
+            title: `Ciclo 1: Inicial`,
+            age: `6–8 años`,
+            equiv: `Equivalencia: Fase 3 (1.º y 2.º de Primaria)`,
+            focus: `Lenguajes expresivos, Saberes y Pensamiento Científico inicial, Ética, Naturaleza y Sociedades, y De lo Humano y lo Comunitario.`,
+            portfolio: `Portafolio organizado según los cuatro Campos Formativos de la Fase 3.`
+          },
+          {
+            title: `Ciclo 2: Intermedio`,
+            age: `8–10 años`,
+            equiv: `Equivalencia: Fase 4 (3.º y 4.º de Primaria)`,
+            focus: `Indagación problematizadora del entorno, proporcionalidad y medida, narración multimodal y vida saludable.`,
+            portfolio: `Evidencias integradoras mapeadas a los Procesos de Desarrollo de Aprendizaje (PDA) de Fase 4.`
+          },
+          {
+            title: `Ciclo 3: Avanzado`,
+            age: `10–12 años`,
+            equiv: `Equivalencia: Fase 5 (5.º y 6.º de Primaria)`,
+            focus: `Sistematización científica, análisis histórico-social, ciudadanía digital crítica y autonomía personal.`,
+            portfolio: `Portafolio de cierre de Fase 5 para acreditar trayectoria previa a secundaria.`
+          }
+        ]
+      },
+      ar: {
+        name: `Argentina · Núcleos de Aprendizajes Prioritarios (NAP)`,
+        purpose: `Correspondencia con los NAP de Educación Primaria para acompañar reinserción o validación por ciclos.`,
+        cycles: [
+          {
+            title: `Ciclo 1: Inicial`,
+            age: `6–8 años`,
+            equiv: `Equivalencia: Primer Ciclo (1.º y 2.º grado)`,
+            focus: `Prácticas del lenguaje situadas, construcción del número y espacio, observación de seres vivos y vínculos cotidianos.`,
+            portfolio: `Informe narrativo y evidencias traducidas a NAP de Primer Ciclo.`
+          },
+          {
+            title: `Ciclo 2: Intermedio`,
+            age: `8–10 años`,
+            equiv: `Equivalencia: Transición Primer/Segundo Ciclo (3.º y 4.º grado)`,
+            focus: `Producción escrita diversa, operaciones y geometría aplicada, fenómenos físicos y sociedades en el tiempo.`,
+            portfolio: `Portafolio por áreas nucleares (Lengua, Matemática, Ciencias Naturales y Sociales).`
+          },
+          {
+            title: `Ciclo 3: Avanzado`,
+            age: `10–12 años`,
+            equiv: `Equivalencia: Segundo Ciclo (5.º y 6.º grado)`,
+            focus: `Investigación escolar autónoma, argumentación fundada, pensamiento sistémico y transición al nivel secundario.`,
+            portfolio: `Portafolio integral de trayectoria para homologación o continuidad educativa.`
+          }
+        ]
+      }
+    };
+
+    const MOMENTS_DATA = [
+      {
+        code: `Momento 1`,
+        title: `Primer Acercamiento`,
+        summary: `Toma de contacto inicial, lectura del Dossier para Familias y conversación breve para conocer las expectativas, dudas y contexto cotidiano de la familia.`,
+        whatHappens: `Escuchamos vuestra historia educativa y resolvemos preguntas sobre la dinámica en casa y la trazabilidad curricular del país que elijan.`,
+        outcome: `Acuerdo de arranque sereno y agenda para la sesión de Exploración Situada.`
+      },
+      {
+        code: `Momento 2`,
+        title: `Exploración Situada y Perfilado`,
+        summary: `Encuentro virtual cercano con el niño y su familia para descubrir sus intereses genuinos, su estilo de apropiación del conocimiento y sus estrategias psicofísicas.`,
+        whatHappens: `A través del diálogo y propuestas lúdicas sin presión evaluativa, observamos qué despierta su curiosidad y cómo prefiere explorar y comunicar ideas.`,
+        outcome: `Comprensión viva del perfil de aprendizaje singular del estudiante (sin etiquetas).`
+      },
+      {
+        code: `Momento 3`,
+        title: `Diseño del Mapa de Inicio`,
+        summary: `Creación de la primera ruta personalizada en los cuatro espacios de aprendizaje a partir del interés del niño, validada pedagógicamente por nuestro equipo.`,
+        whatHappens: `Mediante herramientas pedagógicas de IA supervisadas por especialistas, conectamos la pasión del estudiante con objetivos reales de su ciclo por edad.`,
+        outcome: `Entrega del Mapa de Inicio con desafíos concretos listos para vivir en casa.`
+      },
+      {
+        code: `Momento 4`,
+        title: `Ciclos de Expansión y Acompañamiento`,
+        summary: `Despliegue semanal de desafíos prácticos en el hogar, ramificación orgánica según las nuevas preguntas del niño y registro breve de evidencias.`,
+        whatHappens: `La familia habilita materiales cotidianos siguiendo guías simples; cuando surge una nueva curiosidad del niño, el recorrido se adapta y profundiza.`,
+        outcome: `Bitácora viva de experiencias reales sin sobrecargar a padres ni estudiantes.`
+      },
+      {
+        code: `Momento 5`,
+        title: `Seguimiento y Portafolio Curricular`,
+        summary: `Calibración periódica del recorrido y entrega del Portafolio de Trayectoria Curricular con todas las competencias desarrolladas.`,
+        whatHappens: `Nuestro equipo traduce las evidencias reunidas durante el ciclo al lenguaje oficial del marco elegido (Italia, España, México o Argentina).`,
+        outcome: `Documento formal listo para idoneità, homologación o reinserción escolar.`
+      }
+    ];
+
+    function renderTopicExpansion(topicObj) {
+      const container = document.getElementById('branch-output');
+      if (!container) return;
+      container.innerHTML = `
+        <div class="branch-center-node">
+          <div>
+            <span class="mono-label branch-center-label">Punto de partida</span>
+            <h3 class="branch-center-title">${escapeHtml(topicObj.title)}</h3>
+          </div>
+          <span class="cycle-age">${escapeHtml(topicObj.tag)}</span>
+        </div>
+        <div class="branch-branches">
+          <div class="branch-leaf is-purple-top">
+            <span class="mono-label">Ciencias Naturales</span>
+            <p>${escapeHtml(topicObj.naturales)}</p>
+          </div>
+          <div class="branch-leaf">
+            <span class="mono-label">Ciencias Biológicas</span>
+            <p>${escapeHtml(topicObj.biologicas)}</p>
+          </div>
+          <div class="branch-leaf is-purple-top">
+            <span class="mono-label">Ciencias Sociales</span>
+            <p>${escapeHtml(topicObj.sociales)}</p>
+          </div>
+          <div class="branch-leaf">
+            <span class="mono-label">Ciencia Psicofísica</span>
+            <p>${escapeHtml(topicObj.psicofisica)}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function selectTopic(idx) {
+      const topic = TOPIC_EXPANSIONS[idx];
+      if (!topic) return;
+      for (let i = 0; i < TOPIC_EXPANSIONS.length; i++) {
+        const btn = document.getElementById(`topic-btn-${i}`);
+        if (btn) btn.classList.toggle('is-active', i === idx);
+      }
+      renderTopicExpansion(topic);
+    }
+
+    function applyCustomTopic() {
+      const input = document.getElementById('custom-interest-input');
+      if (!input) return;
+      const raw = input.value.trim();
+      if (!raw) {
+        input.focus();
+        return;
+      }
+      for (let i = 0; i < TOPIC_EXPANSIONS.length; i++) {
+        const btn = document.getElementById(`topic-btn-${i}`);
+        if (btn) btn.classList.remove('is-active');
+      }
+      renderTopicExpansion({
+        title: raw,
+        tag: `Interés propio de tu hijo/a`,
+        naturales: `Explorar propiedades físicas, medidas, escalas, geometría y experimentos caseros vinculados con "${raw}".`,
+        biologicas: `Observar ciclos vitales, relaciones ecológicas, materiales naturales o impacto en la salud asociados a "${raw}".`,
+        sociales: `Investigar la historia, geografía, vocabulario, narraciones y dimensión cultural detrás de "${raw}".`,
+        psicofisica: `Transformar "${raw}" en juego corporal, construcción manual, gestión de la atención y diálogo en familia.`
+      });
+    }
+
+    function selectSpace(idx) {
+      const item = SPACES_DATA[idx];
+      if (!item) return;
+      for (let i = 0; i < SPACES_DATA.length; i++) {
+        const card = document.getElementById(`space-card-${i}`);
+        if (card) card.classList.toggle('is-selected', i === idx);
+      }
+      const panel = document.getElementById('space-detail-panel');
+      if (!panel) return;
+      panel.innerHTML = `
+        <div>
+          <span class="kicker">Enfoque práctico · ${escapeHtml(item.title)}</span>
+          <h3>Ejemplo de exploración en el hogar</h3>
+          <p class="detail-copy">${escapeHtml(item.homeExample)}</p>
+        </div>
+        <div>
+          <span class="mono-label">Evidencia para la trazabilidad</span>
+          <p class="detail-copy">${escapeHtml(item.evidence)}</p>
+        </div>
+      `;
+    }
+
+    function selectCountry(code) {
+      const data = COUNTRY_DATA[code];
+      if (!data) return;
+      const keys = ['it', 'es', 'mx', 'ar'];
+      for (let i = 0; i < keys.length; i++) {
+        const btn = document.getElementById(`country-btn-${keys[i]}`);
+        if (btn) btn.classList.toggle('is-active', keys[i] === code);
+      }
+      const output = document.getElementById('cycles-output');
+      if (!output) return;
+      let html = '';
+      for (let i = 0; i < data.cycles.length; i++) {
+        const c = data.cycles[i];
+        html += `
+          <article class="cycle-card">
+            <span class="cycle-age">${escapeHtml(c.age)}</span>
+            <h3>${escapeHtml(c.title)}</h3>
+            <p><strong>${escapeHtml(c.equiv)}</strong></p>
+            <p>${escapeHtml(c.focus)}</p>
+            <p class="mono-label cycle-portfolio">${escapeHtml(c.portfolio)}</p>
+          </article>
+        `;
+      }
+      output.innerHTML = html;
+    }
+
+    function selectMoment(idx) {
+      const m = MOMENTS_DATA[idx];
+      if (!m) return;
+      for (let i = 0; i < MOMENTS_DATA.length; i++) {
+        const btn = document.getElementById(`moment-btn-${i}`);
+        if (btn) btn.classList.toggle('is-active', i === idx);
+      }
+      const panel = document.getElementById('moment-detail-output');
+      if (!panel) return;
+      panel.innerHTML = `
+        <span class="kicker">${escapeHtml(m.code)} de 5</span>
+        <h3>${escapeHtml(m.title)}</h3>
+        <p>${escapeHtml(m.summary)}</p>
+        <div class="card moment-context-card">
+          <span class="mono-label">¿Qué ocurre en esta etapa?</span>
+          <p>${escapeHtml(m.whatHappens)}</p>
+        </div>
+        <div class="card is-highlight">
+          <span class="mono-label">Resultado para la familia</span>
+          <p>${escapeHtml(m.outcome)}</p>
+        </div>
+      `;
+    }
+
+    function jumpToMoment(idx) {
+      selectMoment(idx);
+      const sec = document.getElementById('recorrido');
+      if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function buildDossierText() {
+      return [
+        `PRIMER ACERCAMIENTO · DOSSIER PARA FAMILIAS`,
+        `Spazio NeuroEduca — Ecosistema di apprendimento`,
+        `“Ogni bambino ha il suo modo di scoprire il mondo. Noi tracciamo il percorso.”`,
+        `“Cada niño tiene su propio modo de descubrir el mundo. Nosotros trazamos el recorrido.”`,
+        ``,
+        `Spazio NeuroEduca es un ecosistema educativo online paralelo de educación primaria (6–12 años), pensado para todas las familias y con especial valor para homeschooling / istruzione parentale o estudiantes que necesitan un entorno más respetuoso con sus ritmos y modos de aprender.`,
+        `Principio fundamental: trabajamos con niños y sus formas singulares de aprender, no con etiquetas ni condiciones.`,
+        ``,
+        `1. MODELO DE APRENDIZAJE: EXPANSIÓN ORGÁNICA DEL CONOCIMIENTO`,
+        `- El interés del niño como punto de partida.`,
+        `- Transversalidad real (fenómenos físicos, vida, historia, lenguaje, lógica matemática y cuidado del cuerpo).`,
+        `- Aprender haciendo y problematizando mediante experiencia concreta, juego y uso reflexivo de herramientas digitales.`,
+        ``,
+        `2. LOS CUATRO ESPACIOS DE APRENDIZAJE`,
+        `- Ciencias Naturales: fenómenos físicos cotidianos, materia, energía, estructuras -> lógica matemática, medida, proporción y geometría.`,
+        `- Ciencias Biológicas: seres vivos, cuerpo humano, salud, ecología, ciclos vitales -> observación, clasificación y pensamiento sistémico.`,
+        `- Ciencias Sociales: historia, geografía, cultura, tecnología, convivencia -> lenguaje multimodal, lectura, signos y ciudadanía.`,
+        `- Ciencia Psicofísica: corporeidad, movimiento, juego, regulación emocional, atención -> hogar vivo, autorregulación y vínculo familiar.`,
+        ``,
+        `3. INTELIGENCIA ARTIFICIAL Y FAMILIA`,
+        `- IA como herramienta pedagógica de mediación y trazabilidad, nunca sustituto del vínculo humano.`,
+        `- La familia como aliada cotidiana en el hogar con guías simples.`,
+        ``,
+        `4. TRAZABILIDAD CURRICULAR POR CICLOS`,
+        `- Ciclo 1 Inicial (6–8 años) | Ciclo 2 Intermedio (8–10 años) | Ciclo 3 Avanzado (10–12 años).`,
+        `- Portafolio de Trayectoria Curricular traducido a Italia (Indicazioni Nazionali), España (Real Decreto 157/2022), México (Programas SEP Fases 3-5) y Argentina (NAP).`,
+        ``,
+        `5. NUESTRO RECORRIDO EN 5 MOMENTOS`,
+        `M1 Primer Acercamiento -> M2 Exploración Situada y Perfilado -> M3 Diseño del Mapa de Inicio -> M4 Ciclos de Expansión y Acompañamiento -> M5 Seguimiento y Portafolio Curricular.`,
+        ``,
+        `Equipo de educadores y especialistas de Spazio NeuroEduca.`
+      ].join('\n');
+    }
+
+    function showDossierMessage(message) {
+      const ids = ['hero-dossier-status', 'footer-dossier-status'];
+      for (let i = 0; i < ids.length; i++) {
+        const el = document.getElementById(ids[i]);
+        if (el) {
+          el.textContent = message;
+          el.classList.remove('is-error');
+          el.classList.add('is-visible');
+        }
+      }
+    }
+
+    function handleDownloadDossier() {
+      const content = buildDossierText();
+      const filename = `Dossier_Familias_Spazio_NeuroEduca.txt`;
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: filename
+        });
+        showDossierMessage(`Dossier descargado: ${filename}`);
+        return;
+      }
+      try {
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showDossierMessage(`Dossier descargado: ${filename}`);
+      } catch (err) {
+        const preview = document.getElementById('dossier-preview-box');
+        if (preview) preview.classList.add('is-visible');
+        showDossierMessage(`Puedes consultar la síntesis completa del Dossier en la sección inferior.`);
+      }
+    }
+
+    function toggleDossierPreview() {
+      const preview = document.getElementById('dossier-preview-box');
+      if (!preview) return;
+      preview.classList.toggle('is-visible');
+    }
+
+    function submitPrimerAcercamiento(event) {
+      event.preventDefault();
+      const nameEl = document.getElementById('family-name');
+      const countryEl = document.getElementById('family-country');
+      const cycleEl = document.getElementById('child-cycle');
+      const contextEl = document.getElementById('family-context');
+      const interestsEl = document.getElementById('child-interests');
+      const statusEl = document.getElementById('form-status');
+      if (!nameEl || !countryEl || !cycleEl || !contextEl || !interestsEl || !statusEl) return;
+
+      const familyName = nameEl.value.trim();
+      if (!familyName) {
+        statusEl.textContent = `Por favor indica el nombre de la familia o referente para preparar vuestra ficha de Momento 1.`;
+        statusEl.classList.add('is-visible', 'is-error');
+        nameEl.focus();
+        return;
+      }
+
+      const interestText = interestsEl.value.trim() || `Por descubrir juntos en la Exploración Situada`;
+      statusEl.classList.remove('is-error');
+      statusEl.classList.add('is-visible');
+      statusEl.innerHTML = `Solicitud de Momento 1 preparada para <strong>${escapeHtml(familyName)}</strong> (${escapeHtml(cycleEl.value)}, marco ${escapeHtml(countryEl.value)}, contexto: ${escapeHtml(contextEl.value)}). Intereses iniciales registrados: «${escapeHtml(interestText)}». El equipo de Spazio NeuroEduca utilizará esta base para la conversación inicial.`;
+    }
+
+    function setupScrollReveal() {
+      const items = document.querySelectorAll('.reveal-item');
+      if (!('IntersectionObserver' in window)) {
+        for (let i = 0; i < items.length; i++) {
+          items[i].classList.add('is-revealed');
+        }
+        return;
+      }
+      const observer = new IntersectionObserver(function(entries) {
+        for (let i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            entries[i].target.classList.add('is-revealed');
+            observer.unobserve(entries[i].target);
+          }
+        }
+      }, { threshold: 0.1 });
+      for (let i = 0; i < items.length; i++) {
+        observer.observe(items[i]);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      selectTopic(0);
+      selectSpace(0);
+      selectCountry('it');
+      selectMoment(0);
+      setupScrollReveal();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+</body>
+</html>
